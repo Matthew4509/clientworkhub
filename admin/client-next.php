@@ -126,7 +126,7 @@ if ($fromBooking !== null) {
         'start'    => (string) ($fromBooking['planned_start'] ?? ''),
         'end'      => (string) ($fromBooking['planned_end'] ?? ''),
         'amount'   => (int) $fromBooking['quoted_cents'] > 0
-                    ? number_format((int) $fromBooking['quoted_cents'] / 100, 2, '.', '') : '',
+                    ? cm_cents_to_decimal((int) $fromBooking['quoted_cents']) : '',
         'freq'     => (string) ($fromBooking['quoted_freq'] ?? 'oneoff'),
         'days'     => $tpl !== null && (int) $tpl['duration_days'] > 0
                     ? (string) (int) $tpl['duration_days'] : '',

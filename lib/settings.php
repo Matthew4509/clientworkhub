@@ -1036,7 +1036,9 @@ function cm_settings_forget(): void
 {
     unset($GLOBALS['CM_SETTINGS_CACHE']);
 
-    unset($GLOBALS['cm_workday_cache']);
+
+
+    if (function_exists('cm_workday_forget')) cm_workday_forget();
 }
 
 

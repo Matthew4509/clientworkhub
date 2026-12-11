@@ -106,7 +106,11 @@ define('CM_LIB', __DIR__);
 
 
 
-const CM_VERSION = '0.3.26';
+
+
+
+
+const CM_VERSION = '0.3.27';
 
 
 

@@ -367,6 +367,7 @@ sheet. <?= cm_home() ? 'Print it (Ctrl+P) or save it as a PDF.' : 'Print it (Ctr
  ?>
 <script type="application/json" id="summary-pdf-data"><?= json_encode($pdfData, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES) ?></script>
 <script defer src="<?= e(cm_url('js/jspdf.umd.min.js')) ?>?v=<?= e(rawurlencode(cm_asset_stamp())) ?>"></script>
+<script defer src="<?= e(cm_url('js/pdf-common.js')) ?>?v=<?= e(rawurlencode(cm_asset_stamp())) ?>"></script>
 <script defer src="<?= e(cm_url('js/summary-pdf.js')) ?>?v=<?= e(rawurlencode(cm_asset_stamp())) ?>"></script>
 
 <div class="card no-print">

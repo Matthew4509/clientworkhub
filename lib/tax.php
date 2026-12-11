@@ -33,6 +33,8 @@ declare(strict_types=1);
 
 if (!defined('CM_ROOT')) { http_response_code(404); exit; }
 
+require_once CM_LIB . '/format.php';
+
 
 
 
@@ -185,7 +187,7 @@ function cm_tax_price_note(?array $tax = null): string
     $tax = $tax ?? cm_tax_settings();
     if (!cm_tax_charges($tax)) return '';
 
-    $rate = rtrim(rtrim(number_format($tax['rate'], 2, '.', ''), '0'), '.');
+    $rate = cm_trim_decimal($tax['rate']);
 
     return $tax['mode'] === 'exclusive'
         ? sprintf('Before %s. %s%% is added on the invoice.', $tax['name'], $rate)

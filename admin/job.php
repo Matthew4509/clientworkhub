@@ -1358,7 +1358,7 @@ if ($showNext) {
         <div class="row-2">
           <div class="row">
             <label class="lbl" for="jp_amount">Amount</label>
-            <input type="text" id="jp_amount" name="jp_amount" inputmode="decimal" class="f-full" placeholder="<?= e(rtrim(rtrim(number_format($money['price'] / 100, 2, '.', ''), '0'), '.')) ?>">
+            <input type="text" id="jp_amount" name="jp_amount" inputmode="decimal" class="f-full" placeholder="<?= e(cm_trim_decimal($money['price'] / 100)) ?>">
           </div>
           <div class="row">
             <label class="lbl" for="jp_paid_on">Received on</label>
@@ -2093,8 +2093,8 @@ if ($showNext) {
              'end' => (string) ($job['end_date'] ?? ''),
              'days' => (int) ($job['duration_days'] ?? 0) > 0 ? (string) (int) $job['duration_days'] : '',
              'perday' => (int) ($job['per_day_minutes'] ?? 0) > 0 ? (string) (int) $job['per_day_minutes'] : '',
-             'hours' => (int) ($job['est_minutes'] ?? 0) > 0 ? rtrim(rtrim(number_format(((int) $job['est_minutes']) / 60, 2, '.', ''), '0'), '.') : '',
-             'amount' => (int) ($job['amount_cents'] ?? 0) > 0 ? rtrim(rtrim(number_format(((int) $job['amount_cents']) / 100, 2, '.', ''), '0'), '.') : '',
+             'hours' => (int) ($job['est_minutes'] ?? 0) > 0 ? cm_trim_decimal(((int) $job['est_minutes']) / 60) : '',
+             'amount' => (int) ($job['amount_cents'] ?? 0) > 0 ? cm_trim_decimal(((int) $job['amount_cents']) / 100) : '',
              'setup' => (int) ($job['setup_minutes'] ?? 0) > 0 ? (string) (int) $job['setup_minutes'] : '',
              'completion' => (int) ($job['completion_minutes'] ?? 0) > 0 ? (string) (int) $job['completion_minutes'] : '',
              'completion_mode' => (string) ($job['completion_mode'] ?? ''),

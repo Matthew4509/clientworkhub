@@ -130,7 +130,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 ? '"' . $name . '" already exists — pick it on any property.'
                 : '"' . $name . '" added. Pick it on any property from now on.');
         }
-        cm_redirect('admin/client.php?id=' . $id . '&tab=assets');
+        cm_redirect($self('assets'));
     }
 
 
@@ -267,11 +267,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $job    = $jobId > 0 ? cm_row('SELECT id, name, client_id FROM job WHERE id = ?', [$jobId]) : null;
         if ($job === null || (int) $job['client_id'] !== $id) {
             cm_flash('That job is not on this client\'s record.', 'error');
-            cm_redirect('admin/client.php?id=' . $id . '&tab=jobs');
+            cm_redirect($self('jobs'));
         }
         if ($title === '' || !cm_real_date($due) || strtotime($due) === false) {
             cm_flash('Give the reminder a title and a real date.', 'error');
-            cm_redirect('admin/client.php?id=' . $id . '&tab=jobs');
+            cm_redirect($self('jobs'));
         }
         if (!isset(cm_reminder_repeats()[$repeat])) $repeat = 'none';
         if ($remId > 0) {
@@ -279,7 +279,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             if ($rem === null || (int) ($rem['job_id'] ?? 0) !== $jobId
                 || !in_array((string) $rem['status'], ['pending', 'snoozed'], true)) {
                 cm_flash('That reminder is not open on this job any more — nothing was changed.', 'error');
-                cm_redirect('admin/client.php?id=' . $id . '&tab=jobs');
+                cm_redirect($self('jobs'));
             }
 
 
@@ -300,7 +300,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                      . (string) $job['name'] . '" for ' . $due . ' by ' . (string) $admin['email']);
             cm_flash('Reminder set for ' . date('j M Y', (int) strtotime($due)) . '.');
         }
-        cm_redirect('admin/client.php?id=' . $id . '&tab=jobs');
+        cm_redirect($self('jobs'));
     }
 
 
@@ -390,7 +390,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         if ($r['ceiling']) {
             cm_flash('This client already has ' . CM_ASSETS_PER_CLIENT
                    . ' assets — the agreed ceiling. Archive one that is gone before adding more.', 'error');
-            cm_redirect('admin/client.php?id=' . $id . '&tab=assets');
+            cm_redirect($self('assets'));
         }
         if ($r['errors']) {
             $errors += $r['errors'];
@@ -398,7 +398,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         } else {
             cm_audit('client.asset_added', 'client', $id, $r['said'] . ' by ' . (string) $admin['email']);
             cm_flash('Property added' . ($r['pass'] ? ', sign-in stored encrypted.' : '.'));
-            cm_redirect('admin/client.php?id=' . $id . '&tab=assets');
+            cm_redirect($self('assets'));
         }
     }
 
@@ -417,7 +417,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $blocked = cm_onboard_links_blocked();
         if ($blocked !== '') {
             cm_flash($blocked, 'error');
-            cm_redirect('admin/client.php?id=' . $id . '&tab=comms');
+            cm_redirect($self('comms'));
         }
 
 
@@ -441,13 +441,13 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             $setId = (int) ($_POST['sm_form'] ?? 0);
             if ($setId > 0 && cm_onboard_form_row($setId) === null) {
                 cm_flash('That question set no longer exists — pick another.', 'error');
-                cm_redirect('admin/client.php?id=' . $id . '&tab=comms');
+                cm_redirect($self('comms'));
             }
             if ($setId <= 0) $setId = cm_onboard_general_form_id();
             if ($setId <= 0) {
                 cm_flash('There are no question sets yet — untick it and write the questions '
                        . 'here, or build sets on the Onboarding screen.', 'error');
-                cm_redirect('admin/client.php?id=' . $id . '&tab=comms');
+                cm_redirect($self('comms'));
             }
 
 
@@ -456,7 +456,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             if (!cm_onboard_form_fields($setId)) {
                 cm_flash('That set has no questions yet — add some on the Onboarding screen, '
                        . 'or write the questions here.', 'error');
-                cm_redirect('admin/client.php?id=' . $id . '&tab=comms');
+                cm_redirect($self('comms'));
             }
         }
         if (!$useSet && !$typed) {
@@ -464,14 +464,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             cm_flash('Questions have to be asked — this link opens a page the client answers. '
                    . 'Tick the standard set, or write at least one question of your own. '
                    . '(A message with nothing to answer belongs in the email itself.)', 'error');
-            cm_redirect('admin/client.php?id=' . $id . '&tab=comms');
+            cm_redirect($self('comms'));
         }
         if ($typed) {
             $formId = cm_onboard_one_off_form(cm_client_display_name($client), $_POST,
                                               $useSet ? $setId : null);
             if ($formId <= 0) {
                 cm_flash('The questions could not be created — nothing was sent.', 'error');
-                cm_redirect('admin/client.php?id=' . $id . '&tab=comms');
+                cm_redirect($self('comms'));
             }
         } else {
             $formId = $setId;
@@ -495,7 +495,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                    . 'Open it yourself first if you want a look: while you are signed '
                    . 'in, your visit is never counted as the client opening it.');
         }
-        cm_redirect('admin/client.php?id=' . $id . '&tab=comms#record');
+        cm_redirect($self('comms') . '#record');
     }
 
 
@@ -511,11 +511,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $mailRow = $mailId > 0 ? cm_row('SELECT id, client_id FROM mail_log WHERE id = ?', [$mailId]) : null;
         if ($mailRow === null || (int) ($mailRow['client_id'] ?? 0) !== $id) {
             cm_flash('That email is not on this client\'s record.', 'error');
-            cm_redirect('admin/client.php?id=' . $id . '&tab=comms');
+            cm_redirect($self('comms'));
         }
         if ($note === '') {
             cm_flash('Write what they said first — the note is the record.', 'error');
-            cm_redirect('admin/client.php?id=' . $id . '&tab=comms');
+            cm_redirect($self('comms'));
         }
         if (cm_reply_add($mailId, $note, (string) $admin['email']) > 0) {
             cm_audit('client.reply_noted', 'client', $id,
@@ -524,7 +524,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         } else {
             cm_flash('The note could not be saved.', 'error');
         }
-        cm_redirect('admin/client.php?id=' . $id . '&tab=comms#record');
+        cm_redirect($self('comms') . '#record');
     }
 
 
@@ -571,7 +571,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 
 
             cm_flash($r['error'], 'error');
-            cm_redirect('admin/client.php?id=' . $id . '&tab=' . $tab);
+            cm_redirect($self($tab));
         }
         cm_flash($r['stamped'] > 0
             ? 'Job created and running, with ' . $r['stamped'] . ' task'
@@ -615,7 +615,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 cm_flash('The email could not be sent. Check Settings → Email.', 'error');
             }
         }
-        cm_redirect('admin/client.php?id=' . $id . '&tab=comms');
+        cm_redirect($self('comms'));
     }
 
     if ($action === 'add_comm') {
@@ -649,7 +649,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 $said .= ' A follow-up reminder is set for ' . date('j M Y', strtotime($follow)) . '.';
             }
             cm_flash($said);
-            cm_redirect('admin/client.php?id=' . $id . '&tab=comms');
+            cm_redirect($self('comms'));
         }
     }
 
@@ -668,6 +668,16 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             cm_flash('Contact removed.');
         }
         cm_redirect('admin/client.php?id=' . $id);
+    }
+
+
+
+
+
+    $redrawsWithErrors = ['save_details', 'save_contact', 'add_asset', 'add_comm'];
+    if (!in_array($action, $redrawsWithErrors, true)) {
+        cm_flash('That action is not recognised.', 'error');
+        cm_redirect($self($tab));
     }
 }
 

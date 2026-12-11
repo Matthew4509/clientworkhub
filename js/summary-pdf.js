@@ -3,23 +3,9 @@
 (function () {
   'use strict';
 
-
-  function note(anchor, text) {
-    var id = anchor.getAttribute('data-pdf-note-id');
-    var el = id ? document.getElementById(id) : null;
-    if (!text) { if (el) el.parentNode.removeChild(el); anchor.removeAttribute('data-pdf-note-id'); return; }
-    if (!el) {
-      el = document.createElement('p');
-      el.className = 'pdf-note';
-      el.setAttribute('role', 'status');
-      el.id = 'pdf-note-' + Math.random().toString(36).slice(2);
-      anchor.setAttribute('data-pdf-note-id', el.id);
-      anchor.insertAdjacentElement('afterend', el);
-    }
-    el.textContent = text;
-  }
-  var LOGO_NOTE = 'Your logo could not be drawn in the PDF, so it was left out. Upload it again in Settings.';
-  var DATA_NOTE = 'The PDF could not be made: this page\'s data did not read correctly. Reload the page and try again.';
+  var P = window.CwhPdf;
+  if (!P) return;
+  var note = P.note;
 
   var btn = document.querySelector('[data-summary-pdf]');
   var dataEl = document.getElementById('summary-pdf-data');
@@ -28,34 +14,16 @@
   var SMART = { '—': '-', '–': '-', '−': '-', '‘': "'", '’': "'",
                 '“': '"', '”': '"', '…': '...', '•': '-', ' ': ' ',
                 ' ': ' ', ' ': ' ', '‑': '-', '′': "'", '″': '"' };
-  function safe(s) {
-    return String(s == null ? '' : s)
-      .replace(/[—–−‘’“”…•   ‑′″]/g, function (c) { return SMART[c]; })
-      .replace(/[^\x09\x0a\x0d\x20-\xff]/g, '');
-  }
+  var safe = P.makeSafe(SMART, /[—–−‘’“”…•   ‑′″]/g);
 
   function build(clicked) {
-    if (typeof window.jspdf === 'undefined') {
-      window.alert('The PDF library is still loading — try again in a second.');
-      return;
-    }
-    var data;
-    try { data = JSON.parse(dataEl.textContent || '{}'); } catch (e) { note(clicked, DATA_NOTE); return; }
+    if (!P.ready()) return;
+    var data = P.readData(clicked, dataEl);
+    if (data === undefined) return;
     var logoLost = false;
     var biz = data.business || {}, doc = data.doc || {};
 
-    var jsPDF = window.jspdf.jsPDF;
-    var pdf = new jsPDF({ unit: 'mm', format: 'a4' });
-    var _text = pdf.text.bind(pdf);
-    pdf.text = function (txt) {
-      var rest = Array.prototype.slice.call(arguments, 1);
-      return _text.apply(null, [Array.isArray(txt) ? txt.map(safe) : safe(txt)].concat(rest));
-    };
-    var _split = pdf.splitTextToSize.bind(pdf);
-    pdf.splitTextToSize = function (txt) {
-      var rest = Array.prototype.slice.call(arguments, 1);
-      return _split.apply(null, [safe(txt)].concat(rest));
-    };
+    var pdf = P.a4(safe);
 
     var INK = [20, 20, 20], MUTED = [110, 110, 110], LINE = [205, 205, 205], SHADE = [240, 240, 240];
     var PH = pdf.internal.pageSize.getHeight(), PW = pdf.internal.pageSize.getWidth();
@@ -67,11 +35,7 @@
 
     if (biz.logo) {
       try {
-        var lw = 40, lh = 16;
-        if (biz.logoW && biz.logoH) {
-          var r = biz.logoW / biz.logoH;
-          if (r >= lw / lh) lh = lw / r; else lw = lh * r;
-        }
+        var fit = P.fitLogo(biz, 40, 16), lw = fit.w, lh = fit.h;
         pdf.addImage(biz.logo, biz.logoType || 'PNG', ML, y, lw, lh, undefined, 'FAST');
         y += lh + 4;
       } catch (e) { logoLost = true;  }
@@ -193,7 +157,7 @@
     }
 
     pdf.save(doc.filename || 'work-summary.pdf');
-    note(clicked, logoLost ? LOGO_NOTE : '');
+    note(clicked, logoLost ? P.LOGO_NOTE : '');
   }
 
   btn.addEventListener('click', function (ev) { ev.preventDefault(); build(btn); });

@@ -812,7 +812,7 @@ one-time job or a service spread over several days.</p>
       $svcSpans = (string) ($t['frequency'] ?? '') === 'daily'
                || ((string) ($t['frequency'] ?? '') === '' && (int) $t['duration_days'] > 0);
       $svcTotalH = (int) ($t['total_minutes'] ?? 0) > 0
-        ? rtrim(rtrim(number_format($t['total_minutes'] / 60, 2, '.', ''), '0'), '.') : '';
+        ? cm_trim_decimal($t['total_minutes'] / 60) : '';
     ?>
     <dialog class="modal modal-widest" id="dlg-svc-<?= $tid ?>">
       <div class="modal-box">
@@ -985,7 +985,7 @@ one-time job or a service spread over several days.</p>
                 <div class="row">
                   <label class="lbl" for="sp<?= $tid ?>">Standard price</label>
                   <input class="f-sm" type="text" id="sp<?= $tid ?>" name="amount" inputmode="decimal"
-                         value="<?= (int) $t['amount_cents'] > 0 ? e(number_format((int) $t['amount_cents'] / 100, 2, '.', '')) : '' ?>">
+                         value="<?= (int) $t['amount_cents'] > 0 ? e(cm_cents_to_decimal((int) $t['amount_cents'])) : '' ?>">
                   <div class="hint">Set default price. <b>NOTE:</b> Customizable when setting up jobs.</div>
                 </div>
                 <?php $pn = cm_tax_price_note(); ?>

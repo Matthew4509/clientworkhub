@@ -159,6 +159,23 @@ function cm_text_fit(string $value): string
 }
 
 
+
+
+function cm_trim_decimal(float|int|string $n, int $places = 2): string
+{
+    $s = number_format((float) $n, max(0, $places), '.', '');
+
+    return $places > 0 ? rtrim(rtrim($s, '0'), '.') : $s;
+}
+
+
+
+function cm_cents_to_decimal(int $cents): string
+{
+    return number_format($cents / 100, 2, '.', '');
+}
+
+
 function cm_minutes_label(int $minutes): string
 {
     if ($minutes < 60) return $minutes . 'm';

@@ -399,7 +399,7 @@ echo cm_crumbs_html([
         <?php if (cm_tax_charges($tax)): ?>
           <dt>Subtotal</dt><dd class="mono"><?= e($money((int) $invoice['subtotal_cents'])) ?></dd>
           <dt><?= e($tax['name']) ?>
-            <span class="muted"><?= e(rtrim(rtrim(number_format((float) $tax['rate'], 2, '.', ''), '0'), '.')) ?>%<?=
+            <span class="muted"><?= e(cm_trim_decimal((float) $tax['rate'])) ?>%<?=
               $tax['mode'] === 'inclusive' ? ' included' : '' ?></span></dt>
           <dd class="mono"><?= e($money((int) $invoice['tax_cents'])) ?></dd>
         <?php endif; ?>
@@ -538,7 +538,7 @@ echo cm_crumbs_html([
         <div class="row">
           <label class="lbl" for="amount">Amount</label>
           <input class="f-md" type="text" id="amount" name="amount" inputmode="decimal" required
-                 value="<?= $balance > 0 ? e(number_format($balance / 100, 2, '.', '')) : '' ?>">
+                 value="<?= $balance > 0 ? e(cm_cents_to_decimal((int) $balance)) : '' ?>">
         </div>
         <div class="row">
           <label class="lbl" for="method">How it arrived</label>
@@ -614,6 +614,7 @@ echo cm_crumbs_html([
 <?php  ?>
 <script type="application/json" id="invoice-pdf-data"><?= json_encode(cm_invoice_pdf_data($invoice, $client ? cm_client_display_name($client) : null), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES) ?></script>
 <script defer src="<?= e(cm_url('js/jspdf.umd.min.js')) ?>?v=<?= e(rawurlencode(cm_asset_stamp())) ?>"></script>
+<script defer src="<?= e(cm_url('js/pdf-common.js')) ?>?v=<?= e(rawurlencode(cm_asset_stamp())) ?>"></script>
 <script defer src="<?= e(cm_url('js/invoice-pdf.js')) ?>?v=<?= e(rawurlencode(cm_asset_stamp())) ?>"></script>
 
 <?php if (!$isDraft && !$isVoid && $client && !cm_home()): ?>

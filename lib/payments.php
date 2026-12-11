@@ -561,7 +561,7 @@ function cm_paypal_amount(int $cents, string $currency = ''): string
 {
     return cm_pay_zero_decimal($currency, 'paypal')
         ? number_format(round($cents / 100), 0, '.', '')
-        : number_format($cents / 100, 2, '.', '');
+        : cm_cents_to_decimal($cents);
 }
 
 

@@ -69,7 +69,7 @@ function cm_invoice_pdf_data(array $invoice, ?string $draftName = null, array $p
     elseif ($invoice['due_on'] && (string) $invoice['due_on'] < date('Y-m-d')) { $status = 'OVERDUE'; }
     else                { $status = 'DUE'; }
 
-    $rate = rtrim(rtrim(number_format((float) $tax['rate'], 2, '.', ''), '0'), '.');
+    $rate = cm_trim_decimal((float) $tax['rate']);
     $totals = [];
     if (cm_tax_charges($tax)) {
         $totals[] = ['Subtotal' . ($tax['mode'] === 'inclusive' ? '' : ' (ex ' . $tax['name'] . ')'), $money((int) $invoice['subtotal_cents'])];
@@ -114,7 +114,7 @@ function cm_invoice_pdf_data(array $invoice, ?string $draftName = null, array $p
             'billTo'   => $billTo,
             'items'    => array_map(static fn(array $it): array => [
                 'description' => (string) $it['description'] . (cm_tax_charges($tax) && (int) $it['taxable'] === 0 ? ' (no ' . $tax['name'] . ')' : ''),
-                'qty'  => rtrim(rtrim(number_format((float) $it['qty'], 2, '.', ''), '0'), '.'),
+                'qty'  => cm_trim_decimal((float) $it['qty']),
                 'unit' => $money((int) $it['unit_cents']),
                 'amount' => $money((int) $it['line_cents']),
             ], $items),

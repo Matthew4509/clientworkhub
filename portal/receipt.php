@@ -114,6 +114,7 @@ header('Cache-Control: no-store, private');
 
 <script type="application/json" id="invoice-pdf-data"><?= json_encode(cm_invoice_pdf_data($invoice, null, $payLinks), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES) ?></script>
 <script defer src="<?= e($base) ?>/js/jspdf.umd.min.js<?= e($v) ?>"></script>
+<script defer src="<?= e($base) ?>/js/pdf-common.js<?= e($v) ?>"></script>
 <script defer src="<?= e($base) ?>/js/invoice-pdf.js<?= e($v) ?>"></script>
 
 </body>

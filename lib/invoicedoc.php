@@ -125,7 +125,7 @@ function cm_invoice_document(array $invoice, ?string $draftName = null): void
       <tr><th>Subtotal</th><td class="num mono"><?= e($money((int) $invoice['subtotal_cents'])) ?></td></tr>
       <tr>
         <th><?= e($tax['name']) ?>
-          <?php $rate = rtrim(rtrim(number_format((float) $tax['rate'], 2, '.', ''), '0'), '.'); ?>
+          <?php $rate = cm_trim_decimal((float) $tax['rate']); ?>
           <span class="doc-rate"><?= e($rate) ?>%<?= $tax['mode'] === 'inclusive' ? ' included' : '' ?></span>
         </th>
         <td class="num mono"><?= e($money((int) $invoice['tax_cents'])) ?></td>

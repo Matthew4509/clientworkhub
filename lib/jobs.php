@@ -1992,7 +1992,7 @@ function cm_job_form_fields_html(string $p, ?int $clientId = null, bool $compact
         $data[(string) $tid] = [
             'name'    => (string) $t['name'],
             'amount'  => (int) $t['amount_cents'] > 0
-                       ? number_format((int) $t['amount_cents'] / 100, 2, '.', '') : '',
+                       ? cm_cents_to_decimal((int) $t['amount_cents']) : '',
             'freq'    => (string) $t['billing_freq'],
             'days'    => (int) $t['duration_days'] > 0 ? (string) (int) $t['duration_days'] : '',
             'perday'  => (int) $t['per_day_minutes'] > 0
@@ -2016,7 +2016,7 @@ function cm_job_form_fields_html(string $p, ?int $clientId = null, bool $compact
                           || ((string) ($t['frequency'] ?? '') === ''
                               && (int) $t['duration_days'] > 1)) ? '1' : '',
             'hours'   => (int) $t['total_minutes'] > 0
-                       ? rtrim(rtrim(number_format((int) $t['total_minutes'] / 60, 2, '.', ''), '0'), '.')
+                       ? cm_trim_decimal((int) $t['total_minutes'] / 60)
                        : '',
             'tasks'   => $tasks,
         ];
