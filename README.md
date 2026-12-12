@@ -103,7 +103,7 @@ Full guide, including other hosts and nginx: [INSTALL.md](INSTALL.md#installing-
 
 Full guide: [INSTALL.md](INSTALL.md#on-one-windows-pc-the-home-edition).
 
-**Current version: 0.3.27.** Updates install from Settings > Update, after the
+**Current version: 0.3.28.** Updates install from Settings > Update, after the
 release's signature is checked.
 
 ## Your data stays yours

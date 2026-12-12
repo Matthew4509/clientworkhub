@@ -253,6 +253,11 @@ function cm_mail_spool(string $to, string $subject, string $headers, string $bod
     $dir = CM_STORAGE . '/mail';
     if (!is_dir($dir)) @mkdir($dir, 0770, true);
     $file = $dir . '/' . date('Ymd-His') . '-' . $kind . '-' . substr(md5($to . microtime()), 0, 6) . '.txt';
+
+
+
+    $to      = cm_mail_header_safe($to);
+    $subject = cm_mail_header_safe($subject);
     @file_put_contents($file,
         "To: {$to}\nSubject: {$subject}\n{$headers}\n\n{$body}\n");
 }

@@ -173,7 +173,7 @@ cm_admin_nav('register');
       <?php foreach ($totals['methods'] as $k => $c): ?>
         <div class="summary-line"><span><?= e(cm_register_methods()[$k]) ?></span><b><?= e(cm_money($c)) ?></b></div>
       <?php endforeach; ?>
-      <div class="summary-line"><span>Refunds</span><b>&minus;<?= e(cm_money($totals['refunds'])) ?></b></div>
+      <div class="summary-line"><span>Refunds</span><b><?= (int) $totals['refunds'] > 0 ? '&minus;' : '' ?><?= e(cm_money($totals['refunds'])) ?></b></div>
       <?php 
 
  ?>

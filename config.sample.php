@@ -83,8 +83,10 @@ return [
     /* THE RECOVERY KEY — normally ABSENT, and that is the correct state.
        If a future update ever breaks sign-in itself, add a long random line:
            'update_key' => 'at-least-32-random-characters',
-       then open /admin/update.php?key=that-string. It reaches the update,
-       backup and restore screens with no sign-in. Treat it as full admin
+       then open /admin/update.php?recover and paste that string into the box
+       (never into the address: it would sit in the server's logs). For 30
+       minutes it reaches the update, backup and restore screens with no
+       sign-in. Treat it as full admin
        access: restoring a backup replaces the whole database, accounts
        included. Remove it afterwards. Every use is written to the audit log
        (the key itself is not). */

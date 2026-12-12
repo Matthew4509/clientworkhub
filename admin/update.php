@@ -514,8 +514,8 @@ if (!$recovery) { cm_admin_nav('settings'); cm_admin_subnav('settings', 'update'
 <?php if ($recovery): ?>
   <div class="note note-warn">
     <b>You are using the recovery key from config.php, not a normal sign-in.</b>
-    This page and the backup are the only two things that key opens, and every
-    use of it is written to the audit log.
+    It opens this page, the backup and restore for 30 minutes, and every use of
+    it is written to the audit log.
     <b>Remove <span class="mono">update_key</span> from config.php when you are
     finished</b> — it is a way into this screen for anyone who learns it.
   </div>
@@ -1642,9 +1642,10 @@ $updateRows = static function (array $list): void { ?>
     'update_key' =&gt; 'paste-at-least-32-random-characters-here',
   </p>
   <p class="muted small mt-10">
-    Then open <span class="mono">/admin/update.php?key=that-same-string</span>.
-    It reaches this page and the backup with no sign-in at all, and nothing
-    else. <b>Delete the line once the site is working</b> — anyone who learns
+    Then open <span class="mono">/admin/update.php?recover</span> and paste that
+    same string into the box. For 30 minutes it reaches this page, the backup
+    and restore with no sign-in at all, and nothing else. The key is never
+    put in the address, so it does not end up in the server's logs. <b>Delete the line once the site is working</b> — anyone who learns
     it has the same access. Every use is recorded in the audit log.
   </p>
 </div>
